@@ -7,4 +7,4 @@ This project investigates the reaction kinetics of Crystal Violet (CV) and Sodiu
 
 A colored reference patch normalization system was implemented to correct for lighting variation during flight, dividing vial saturation by reference saturation frame by frame to produce accurate kinetic curves.
 
-Note: The payload has not yet flown. The pipeline was developed and validated using ground-based laboratory experiments to prepare for future stratospheric flight.
+**Note**: The payload has not yet flown. The pipeline was developed and validated using ground-based laboratory experiments to prepare for future stratospheric flight.
