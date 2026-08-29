@@ -8,3 +8,13 @@ This project investigates the reaction kinetics of Crystal Violet (CV) and Sodiu
 A colored reference patch normalization system was implemented to correct for lighting variation during flight, dividing vial saturation by reference saturation frame by frame to produce accurate kinetic curves.
 
 **Note**: The payload has not yet flown. The pipeline was developed and validated using ground-based laboratory experiments to prepare for future stratospheric flight.
+
+## How the Pipeline Works
+
+The pipeline is contained in a single Jupyter notebook ('to be named') and consists of two main stages that run sequentially 
+
+**Stage 1 - Frame Analysis**
+Processes raw video footage to identify and track the coordinates of the reaction vial and colored reference patch frame by frame using OpenCV
+
+**Stage 2 - Saturation Analysis**
+Uses the identified coordinates to extract HSV saturation values from each frame, normalizes them using the reference patch to correct for lightning variation, and fits the result to an exponential decay model to extract the pseudo first-order rate constant k. 
