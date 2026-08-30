@@ -58,3 +58,14 @@ Lighting was changed every 30 seconds to simulate varying conditions during flig
 **Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disabled during validation testing to demonstrate the pipeline's behavior under extreme low light. 
 
 ![Different Lighting Changes](DLChanges.png)
+
+## Results 
+
+### Experimental Setup 
+
+All experiments were conducted on the ground under room temperature conditions, around 22-23*C in the ballooning lab. The pipeline has not yet been tested with in-flight data, which is a planned next step. 
+
+Two solvent conditions were tested with three replaces each: 
+
+**Water Condition (3 replicates):** 
+0.41 mL of CV (2.45 × 10⁻⁴ M), 5.0 mL of NaOH (0.1 M), and 4.59 mL of distilled water for a total volume of 10 mL, giving an effective NaOH concentration of 0.05 M. 
