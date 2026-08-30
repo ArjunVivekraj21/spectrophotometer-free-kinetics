@@ -21,6 +21,38 @@ Processes raw video footage to identify and track the coordinates of the reactio
 
 Uses the identified coordinates to extract HSV saturation values from each frame, normalizes them using the reference patch to correct for lightning variation, and fits the result to an exponential decay model to extract the pseudo first-order rate constant k. 
 
-##Validation 
+## Validation 
 
-Before testing the CV + NaOH reaction, the pipeline was validated through many experiment
+Before testing the CV and NaOH reaction, the pipeline was validating using non-reacting samples under various conditions to confirm that the pipeline correctly detects no color change when none is present. This would be indicated if the graphs were not decreasing from a certain value exponentially. 
+
+The following image shows the experimental setup used for validation testing, consisting of a colored sample as the vial and a colored reference patch position beside it. In this case a part of a pink Styrofoam with a small container with a red lid. 
+
+![Experimental Setup](Frame.png)
+
+Some of the tests done included: 
+
+- Different colored samples (blue, green, purple)
+- Consistent lightning conditions
+- Random flashing lights
+- Gradual lighting changes from dark to bright
+- Different lighting changes every 30 seconds
+
+The following results show three representative validation tests: 
+
+### Two Pink Styrofoam - Consistent Lighting 
+
+Both the vial and reference were pink styrofoam pieces under consistent lighting. The normalized saturation pieces under consistent lighting. The normalized saturation remained stable around 0.93-0.96 with no downward trend, confirming no reaction was detected
+
+![Two Pink Styrofoam](TPstyro.png)
+
+### Blue Sample - Consistent Lighting 
+
+A blue colored sample was tested to confirm the pipeline works across different colors. The normalized saturation remained stable around 1.13 with no downward trend
+
+![Blue Validation](Blue.png)
+
+### Different Lighting Changes Every 30 Seconds 
+
+Lighting was changed every 30 seconds to stimulate varying conditions during flight. Dramatic lighting changes caused spikes in raw vial saturation, which was due to iPad camera adjusting, the saturation stabilized after each transition. 
+
+![Different Lighting Changes](DLChanges.png)
