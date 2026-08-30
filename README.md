@@ -21,11 +21,11 @@ Processes raw video footage to identify and track the coordinates of the reactio
 
 Uses the identified coordinates to extract HSV saturation values from each frame, normalizes them using the reference patch to correct for lightning variation, and fits the result to an exponential decay model to extract the pseudo first-order rate constant k. 
 
-## Validation 
+## Confirmation  
 
-Before testing the CV and NaOH reaction, the pipeline was validated using non-reacting samples under various conditions to confirm that the pipeline correctly detects no color change when none is present. This would be indicated if the graphs were not decreasing from a certain value exponentially. 
+Before testing the CV and NaOH reaction, the pipeline was confirmed using non-reacting samples under various conditions to confirm that the pipeline correctly detects no color change when none is present. This would be indicated if the graphs were not decreasing from a certain value exponentially. 
 
-The following image shows the experimental setup used for validation testing, consisting of a colored sample as the vial and a colored reference patch positioned beside it. In this case a part of a pink Styrofoam with a small container with a red lid. 
+The following image shows the experimental setup used for confirmation testing, consisting of a colored sample as the vial and a colored reference patch positioned beside it. In this case a part of a pink Styrofoam with a small container with a red lid. 
 
 ![Experimental Setup](Frame.png)
 
@@ -37,7 +37,7 @@ Some of the tests done included:
 - Gradual lighting changes from dark to bright
 - Different lighting changes every 30 seconds
 
-The following results show three representative validation tests: 
+The following results show three representative confirmation tests: 
 
 ### Two Pink Styrofoam - Consistent Lighting 
 
@@ -55,17 +55,26 @@ A blue colored sample was tested to confirm the pipeline works across different 
 
 Lighting was changed every 30 seconds to simulate varying conditions during flight. Dramatic lighting changes caused spikes in raw vial saturation, which was due to iPad camera adjusting, the saturation stabilized after each transition. 
 
-**Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disabled during validation testing to demonstrate the pipeline's behavior under extreme low light. 
+**Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disabled during confirmation testing to demonstrate the pipeline's behavior under extreme low light. 
 
 ![Different Lighting Changes](DLChanges.png)
 
-## Results 
+## Experimental Trials 
 
 ### Experimental Setup 
 
-All experiments were conducted on the ground under room temperature conditions, around 22-23*C in the ballooning lab. The pipeline has not yet been tested with in-flight data, which is a planned next step. 
+All experiments were conducted on the ground under room temperature conditions, around 22-23°C in the ballooning lab. The pipeline has not yet been tested with in-flight data, which is a planned next step. 
 
-Two solvent conditions were tested with three replaces each: 
+Two solvent conditions were tested with three replicates each: 
 
 **Water Condition (3 replicates):** 
 0.41 mL of CV (2.45 × 10⁻⁴ M), 5.0 mL of NaOH (0.1 M), and 4.59 mL of distilled water for a total volume of 10 mL, giving an effective NaOH concentration of 0.05 M. 
+
+**IPA Condition (3 replicates):**
+0.41 mL of CV (2.45 × 10⁻⁴ M), 5.0 mL of NaOH (0.1 M), 2.50 mL of isopropyl alcohol (91%), 2.09 mL of distilled water for a total volume of 10 mL, giving an effective NaOH concentration of 0.05 M. 
+
+The following frames show the progression of the CV + NaOH reaction from start to finish. The reaction vial is a cup containing the liquid mixture, with a red reference patch cut from a plastic cup used for color normalization.
+
+| Initial | Middle | End |
+|---------|--------|-----|
+| ![Initial](Initial.png) | ![Middle](Middle.png) | ![End](End.png) |
