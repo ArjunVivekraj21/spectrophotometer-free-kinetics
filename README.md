@@ -27,7 +27,7 @@ Before testing the CV and NaOH reaction, the pipeline was confirmed using non-re
 
 The following image shows the experimental setup used for confirmation testing, consisting of a colored sample as the vial and a colored reference patch positioned beside it. In this case a part of a pink Styrofoam with a small container with a red lid. 
 
-![Experimental Setup](Frame.png)
+![Experimental Setup](images/confirmation/Frame.png)
 
 Some of the tests done included: 
 
@@ -43,13 +43,13 @@ The following results show three representative confirmation tests:
 
 Both the vial and reference were pink styrofoam pieces under consistent lighting. The normalized saturation remained stable around 0.93-0.96 with no downward trend, confirming no reaction was detected
 
-![Two Pink Styrofoam](TPstyro.png)
+![Two Pink Styrofoam](images/confirmation/TPstyro.png)
 
 ### Blue Sample - Consistent Lighting 
 
 A blue colored sample was tested to confirm the pipeline works across different colors. The normalized saturation remained stable around 1.13 with no downward trend
 
-![Blue Validation](Blue.png)
+![Blue Validation](images/confirmation/Blue.png)
 
 ### Different Lighting Changes Every 30 Seconds 
 
@@ -57,7 +57,7 @@ Lighting was changed every 30 seconds to simulate varying conditions during flig
 
 **Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disabled during confirmation testing to demonstrate the pipeline's behavior under extreme low light. 
 
-![Different Lighting Changes](DLChanges.png)
+![Different Lighting Changes](images/confirmation/DLChanges.png)
 
 ## Experimental Trials 
 
@@ -77,5 +77,5 @@ The following frames show the progression of the CV + NaOH reaction from start t
 
 | Initial | Middle | End |
 |---------|--------|-----|
-| ![Initial](Initial.png) | ![Middle](Middle.png) | ![End](End.png) |
+| ![Initial](images/trials/Initial.png) | ![Middle](images/trials/Middle.png) | ![End](images/trials/End.png) |
 
