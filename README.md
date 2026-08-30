@@ -78,3 +78,4 @@ The following frames show the progression of the CV + NaOH reaction from start t
 | Initial | Middle | End |
 |---------|--------|-----|
 | ![Initial](Initial.png) | ![Middle](Middle.png) | ![End](End.png) |
+
