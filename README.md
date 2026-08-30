@@ -79,3 +79,11 @@ The following frames show the progression of the CV + NaOH reaction from start t
 |---------|--------|-----|
 | ![Initial](images/trials/Initial.png) | ![Middle](images/trials/Middle.png) | ![End](images/trials/End.png) |
 
+## Understanding the Graphs  
+
+The pipeline fits the normalized saturation data to an exponential decay model of the form  S(t) = S∞ + (S₀ - S∞)e^(-kt), where k is the pseudo first-order rate constant. A higher k value indicates a faster reaction. 
+
+The success of the pipeline was evaluated based on three criteria: 
+1. **R² value** - how well the normalized saturation data fits an exponential decay model, where values closer to 1.0 indicated a better fit.
+2. 
+
