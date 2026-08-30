@@ -55,6 +55,6 @@ A blue colored sample was tested to confirm the pipeline works across different 
 
 Lighting was changed every 30 seconds to simulate varying conditions during flight. Dramatic lighting changes caused spikes in raw vial saturation, which was due to iPad camera adjusting, the saturation stabilized after each transition. 
 
-**Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disable during validation testing to demonstrate the pipeline's behavior under extreme low light. 
+**Note:** Saturation drops to zero under extremely dark conditions. A minimum threshold filter is implemented in the pipeline to automatically discard frames captured under extremely dark conditions. This filter was intentionally disabled during validation testing to demonstrate the pipeline's behavior under extreme low light. 
 
 ![Different Lighting Changes](DLChanges.png)
