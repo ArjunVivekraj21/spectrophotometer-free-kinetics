@@ -76,12 +76,12 @@ Two solvent conditions were tested with three replicates each:
 The following frames show the progression of the CV + NaOH reaction from start to finish. The reaction vial is a cup containing the liquid mixture, with a red reference patch cut from a plastic cup used for color normalization.
 
 | Initial | Middle | End |
-|---------|--------|-----|
+|-h--------|--------|-----|
 | ![Initial](images/trials/Initial.png) | ![Middle](images/trials/Middle.png) | ![End](images/trials/End.png) |
 
 ## Understanding the Graphs  
 
-The pipeline fits the normalized saturation data to an exponential decay model of the form  S(t) = S∞ + (S₀ - S∞)e^(-kt), where k is the pseudo first-order rate constant. A higher k value indicates a faster reaction. 
+The pipeline fits the normalized saturation data to an exponential decay model of the form  S(t) = S∞ + (S₀ - S∞)e^(-kt), where k is the pseudo first-order rate constant. A higher k value indicates a faster reaction. The natural log plot (ln(S - S∞) vs time) linearizes the exponential decay - if the reaction follows first-order kinetics the ln plot should be linear with the slope = -k. The R² value of this linear fit indicates how well the data follows first-order kinetics, with values closer to 1.0 indicating a better fit.
 
 The success of the pipeline was evaluated based on three criteria: 
 1. **R² value** - how well the normalized saturation data fits an exponential decay model, where values closer to 1.0 indicated a better fit.
