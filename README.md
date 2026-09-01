@@ -76,7 +76,7 @@ Two solvent conditions were tested with three replicates each:
 The following frames show the progression of the CV + NaOH reaction from start to finish. The reaction vial is a cup containing the liquid mixture, with a red reference patch cut from a plastic cup used for color normalization.
 
 | Initial | Middle | End |
-|-h--------|--------|-----|
+|---------|--------|-----|
 | ![Initial](images/trials/Initial.png) | ![Middle](images/trials/Middle.png) | ![End](images/trials/End.png) |
 
 ## Understanding the Graphs  
