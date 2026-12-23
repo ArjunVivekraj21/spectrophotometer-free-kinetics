@@ -11,7 +11,7 @@ A colored reference patch normalization system was implemented to correct for li
 
 ## How the Pipeline Works
 
-The pipeline is contained in a single Jupyter notebook ('to be named') and consists of two main stages that run sequentially 
+The pipeline is contained in a single Jupyter notebook ('Color_Tracking.ipynb') and consists of two main stages that run sequentially 
 
 **Stage 1 - Frame Analysis**
 
@@ -19,7 +19,7 @@ Processes raw video footage to identify and track the coordinates of the reactio
 
 **Stage 2 - Saturation Analysis**
 
-Uses the identified coordinates to extract HSV saturation values from each frame, normalizes them using the reference patch to correct for lightning variation, and fits the result to an exponential decay model to extract the pseudo first-order rate constant k. 
+Uses the identified coordinates to extract HSV saturation values from each frame, normalizes them using the reference patch to correct for lighting variation, and fits the result to an exponential decay model to extract the pseudo first-order rate constant k. 
 
 ## Confirmation  
 
@@ -92,8 +92,9 @@ The success of the pipeline was evaluated based on three criteria:
 
 | Condition | Mean k (s⁻¹) | Mean R² | Notes |
 |-----------|--------------|---------|-------|
-| Water | 0.00239 | 0.9954 | 12% above the value predicted from literature, 8 replicates |
-| IPA | 0.00174 | 0.9544 | 27% lower than water, 5 replicates |
+| Water | 0.00230 | 0.9907 | 8% above the value predicted from literature|
+| IPA | 0.00174 | 0.9544 | 24% lower than water|
+
 
 ### Example: Water Trial 
 ![Water example](images/trials/C1NIPA.png)
@@ -101,7 +102,7 @@ The success of the pipeline was evaluated based on three criteria:
 ### Example: IPA Trial 
 ![IPA example](images/trials/CUP1IPA.png)
 
-The water trials fit the first-order model closely (mean R² = 0.9954), which suggest the pipeline can track this reaction without a spectrophotometer. The IPA trials gave a lower k and a lower mean R² (0.9544), with more noise and sudden spikes in the normalized saturation. The spikes had a smaller effect on the fitted curves than on the raw data, but their effect on k has not yet been measured. 
+The water trials fit the first-order model closely (mean R² = 0.9907), which suggest the pipeline can track this reaction without a spectrophotometer. The IPA trials gave a lower k and a lower mean R² (0.9544), with more noise and sudden spikes in the normalized saturation. The spikes had a smaller effect on the fitted curves than on the raw data, but their effect on k has not yet been measured. 
 
 ## Requirements 
 
@@ -109,18 +110,17 @@ The water trials fit the first-order model closely (mean R² = 0.9954), which su
 - Jupyter Notebook 
 - opencv-python 
 - numpy 
-- pandas
 - matplotlib
 - scipy 
 
 ## How to Run 
 
 1. Download or clone this repository and install the libraries under Requirements
-2. Open 'Color_Tracking.ipynb' in Jupyter Notebook on your own computer and upload the video on the same folder where the program is located at
+2. Open 'Color_Tracking.ipynb' in Jupyter Notebook on your own computer and put your video in the same folder
 3. In the first cell, set 'VIDEO_PATH' to your video file and run the cell 
-4. In the preview window, click the top-left and bottom-right corners of a small area inside the liquid, the do the same on the reference patch. Press any key to close the window
+4. In the preview window, click the top-left and bottom-right corners of a small area inside the liquid, theb do the same on the reference patch. Press any key to close the window
 5. In the second cell, set 'VIDEO_PATH' again and enter the coordinates as 'VIAL_ROI' and 'REF_ROI'. The order is (y_start, x_start, y_end, x_end), while clicks print as x, y
-6. Set 'START_SKIP_SECONDS' to skip the mixing period, underneath the Graphs section set the subtitle, then run the cell 
+6. Set START_SKIP_SECONDS to skip the mixing period, change TITLE in the fig.suptitle line, then run the cell 
 
 ## Known Limitations 
 
@@ -130,7 +130,7 @@ The water trials fit the first-order model closely (mean R² = 0.9954), which su
 - Coordinates are selected and entered by hand 
 - No outlier removal is applied, so sudden spikes are included in the curve fit 
 - The reference patch often read at or near the maximum saturation (255), which limits how well it can correct for lighting changes 
-- Videos not uploaded at a normal frame rate (30, 60, 90 etc), were not analyzed correctly
+- Videos with unusual frame rates were not analyzed correctly
 
 ## Possible Future Work 
 
