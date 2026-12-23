@@ -92,5 +92,11 @@ The success of the pipeline was evaluated based on three criteria:
 
 | Condition | Mean k (s⁻¹) | Mean R² | Notes |
 |-----------|--------------|---------|-------|
-| Water | 0.00230 | [R²] | 85% agreement with literature |
-| IPA | 0.00174 | [R²] | 24% lower than water |
+| Water | 0.00230 | 0.9954 | 85% agreement with literature, 8 replicates |
+| IPA | 0.00174 | 0.9544 | 24% lower than water, 8 replicates |
+
+### Example: Water Trial 
+![Water example](images/trials/C1NIPA.png)
+
+### Example: IPA Trial 
+![IPA example](images/trials/CUP1IPA.png)
