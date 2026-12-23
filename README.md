@@ -85,5 +85,12 @@ The pipeline fits the normalized saturation data to an exponential decay model o
 
 The success of the pipeline was evaluated based on three criteria: 
 1. **R² value** - how well the normalized saturation data fits an exponential decay model, where values closer to 1.0 indicated a better fit.
-2. 
+2. **Agreement with literature** - how closely k matches published values (Sittiphan et al.)
+3. **Repeatability** - how consistent k is across of the three replicates of each condition
 
+## Results
+
+| Condition | Mean k (s⁻¹) | Mean R² | Notes |
+|-----------|--------------|---------|-------|
+| Water | 0.00230 | [R²] | 85% agreement with literature |
+| IPA | 0.00174 | [R²] | 24% lower than water |
