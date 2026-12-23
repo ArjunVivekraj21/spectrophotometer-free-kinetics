@@ -63,7 +63,7 @@ Lighting was changed every 30 seconds to simulate varying conditions during flig
 
 ### Experimental Setup 
 
-All experiments were conducted on the ground under room temperature conditions, around 22-23°C in the ballooning lab. The pipeline has not yet been tested with in-flight data, which is a planned next step. 
+All experiments were conducted on the ground under room temperature conditions, around 22-23°C in the ballooning lab. The pipeline has not yet been tested with in-flight data, which is a possible next step. 
 
 Two solvent conditions were tested with three replicates each: 
 
@@ -85,18 +85,69 @@ The pipeline fits the normalized saturation data to an exponential decay model o
 
 The success of the pipeline was evaluated based on three criteria: 
 1. **R² value** - how well the normalized saturation data fits an exponential decay model, where values closer to 1.0 indicated a better fit.
-2. **Agreement with literature** - how closely k matches published values (Sittiphan et al.)
+2. **Agreement with literature** - how closely k matches published values (Yu et al.)
 3. **Repeatability** - how consistent k is across of the three replicates of each condition
 
 ## Results
 
 | Condition | Mean k (s⁻¹) | Mean R² | Notes |
 |-----------|--------------|---------|-------|
-| Water | 0.00230 | 0.9954 | 85% agreement with literature, 8 replicates |
-| IPA | 0.00174 | 0.9544 | 24% lower than water, 8 replicates |
+| Water | 0.00239 | 0.9954 | 12% above the value predicted from literature, 8 replicates |
+| IPA | 0.00174 | 0.9544 | 27% lower than water, 5 replicates |
 
 ### Example: Water Trial 
 ![Water example](images/trials/C1NIPA.png)
 
 ### Example: IPA Trial 
 ![IPA example](images/trials/CUP1IPA.png)
+
+The water trials fit the first-order model closely (mean R² = 0.9954), which suggest the pipeline can track this reaction without a spectrophotometer. The IPA trials gave a lower k and a lower mean R² (0.9544), with more noise and sudden spikes in the normalized saturation. The spikes had a smaller effect on the fitted curves than on the raw data, but their effect on k has not yet been measured. 
+
+## Requirements 
+
+- Python 3
+- Jupyter Notebook 
+- opencv-python 
+- numpy 
+- pandas
+- matplotlib
+- scipy 
+
+## How to Run 
+
+1. Download or clone this repository and install the libraries under Requirements
+2. Open 'Color_Tracking.ipynb' in Jupyter Notebook on your own computer and upload the video on the same folder where the program is located at
+3. In the first cell, set 'VIDEO_PATH' to your video file and run the cell 
+4. In the preview window, click the top-left and bottom-right corners of a small area inside the liquid, the do the same on the reference patch. Press any key to close the window
+5. In the second cell, set 'VIDEO_PATH' again and enter the coordinates as 'VIAL_ROI' and 'REF_ROI'. The order is (y_start, x_start, y_end, x_end), while clicks print as x, y
+6. Set 'START_SKIP_SECONDS' to skip the mixing period, underneath the Graphs section set the subtitle, then run the cell 
+
+## Known Limitations 
+
+- The payload has not flown, so the pipeline has not been tested on in-flight data
+- Trials were run only at room temperature 
+- The vial and reference regions are fixed, so moving the camera or cup during a recording affects the results 
+- Coordinates are selected and entered by hand 
+- No outlier removal is applied, so sudden spikes are included in the curve fit 
+- The reference patch often read at or near the maximum saturation (255), which limits how well it can correct for lighting changes 
+- Videos not uploaded at a normal frame rate (30, 60, 90 etc), were not analyzed correctly
+
+## Possible Future Work 
+
+This project is no longer being worked on, but it could be extended in these ways 
+
+- Validate the pipeline with in-flight data
+- Run trials across a range of temperatures and light conditions
+- Track the vial and reference patch automatically 
+- Fill in the region coordinates directly from mouse clicks
+- Remove outliers before fitting and compare the resulting k values
+- Use a reference color that stays below maximum saturation, and lock camera exposure and white balance 
+
+## Acknowledgements 
+
+This pipeline was developed through the NASA Minnesota Space Grant Consortium stratospheric ballooning program. Thanks to Dr. Flaten for his support and the other members of the program.
+
+## Reference 
+
+Yu, Q., Florentino, M., Abplanalp, E., Liang, Y., Kremer, S., Choi, G., Park, C., Jung, H. J., Halada, G., Nitodas, S., Meng, Y., & Kim, T. (2022). Liquid-liquid phase reaction between crystal violet and sodium hydroxide: kinetic study and precipitate analysis. *Royal Society Open Science*, 9, 220494. https://doi.org/10.1098/rsos.220494
+
